@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Spanish 1 Midterm Drill</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --ok:#1d7a46; --okbg:#e6f5ec; --bad:#b3261e; --badbg:#fdecea; --close:#8a5a00; --closebg:#fff4d6; --accent:#2457c5; --line:#d9dee8; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:#f6f7fb; margin:0; font-size:19px; line-height:1.45; }
+  main { max-width:760px; margin:0 auto; padding:24px 18px 60px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:16px; }
+  .decks { display:grid; grid-template-columns:1fr; gap:10px; }
+  button { font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--line); background:#fff; padding:12px 16px; text-align:left; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); text-align:center; font-weight:600; }
+  button.deck b { display:block; }
+  button.deck span { color:var(--muted); font-size:16px; }
+  button.deck.primary span { color:#e6edff; font-weight:400; }
+  button.deck.primary span b { display:inline; }
+  .topic { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px; }
+  .q { font-size:23px; font-weight:600; margin-bottom:14px; }
+  .hint { color:var(--muted); font-size:16px; margin:-6px 0 12px; }
+  input[type=text] { font:inherit; font-size:22px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:10px; }
+  input[type=text]:focus { outline:none; border-color:var(--accent); }
+  .keys { margin:10px 0 4px; display:flex; gap:6px; flex-wrap:wrap; }
+  .keys button { padding:6px 12px; font-size:20px; text-align:center; min-width:44px; }
+  .opts { display:grid; gap:8px; }
+  .opts button.sel { border:2px solid var(--accent); background:#eef3ff; }
+  table.chart { border-collapse:collapse; width:100%; margin-bottom:6px; }
+  table.chart td { border:1px solid var(--line); padding:8px; width:50%; vertical-align:top; }
+  table.chart .lbl { display:block; font-size:15px; color:var(--muted); margin-bottom:4px; }
+  table.chart input { font-size:20px; }
+  .fb { border-radius:10px; padding:12px 14px; margin-top:14px; }
+  .fb.ok { background:var(--okbg); color:var(--ok); }
+  .fb.bad { background:var(--badbg); color:var(--bad); }
+  .fb.close { background:var(--closebg); color:var(--close); }
+  .fb .why { color:var(--ink); margin-top:6px; font-size:17px; }
+  .row { display:flex; gap:10px; margin-top:16px; }
+  .row button { flex:1; }
+  .bar { height:10px; background:var(--line); border-radius:6px; overflow:hidden; margin-bottom:14px; }
+  .bar > div { height:100%; background:var(--accent); width:0; transition:width .2s; }
+  .count { color:var(--muted); font-size:16px; margin-bottom:6px; display:flex; justify-content:space-between; }
+  .cellok { border-color:var(--ok) !important; background:var(--okbg); }
+  .cellbad { border-color:var(--bad) !important; background:var(--badbg); }
+  .cellclose { border-color:var(--close) !important; background:var(--closebg); }
+  .ref h2 { font-size:20px; margin:18px 0 6px; }
+  .ref table { border-collapse:collapse; width:100%; font-size:17px; }
+  .ref td, .ref th { border:1px solid var(--line); padding:5px 8px; text-align:left; }
+  .small { font-size:16px; color:var(--muted); }
+  .hidden { display:none; }
+  ul.miss { padding-left:20px; } ul.miss li { margin-bottom:6px; }
+.ans{font-size:30px;font-weight:700;color:var(--ok);margin:4px 0 12px;display:flex;align-items:center;gap:12px}
+.spk,.spkw{font-size:16px;font-weight:600;padding:6px 12px;text-align:center}
+.qlbl,.copylbl{font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:2px 0 4px}
+.copylbl{color:var(--ok)}
+.copybox{border:3px dashed var(--ok);border-radius:12px;padding:10px 14px;margin:0 0 6px}
+.copybox .ans{margin:0}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.hud span{background:#fff;border:1px solid #d8dde8;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.hud .hot{background:#fff4e0;border-color:#f0b24a}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.gain{color:var(--ok);font-weight:800;margin-left:8px}
+.conf{position:fixed;top:-20px;font-size:24px;pointer-events:none;z-index:99;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.pop{animation:none}}
+.lvl{background:#fff;border:1px solid #d8dde8;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.lvl .mini{margin-top:6px}
+.stars{font-size:34px;letter-spacing:4px;margin:4px 0 8px}
+.sayrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.badge{background:#eef3ff;color:var(--accent);padding:2px 8px;border-radius:6px;text-transform:none;letter-spacing:0}
+.badge.q{background:#fff4d6;color:var(--close)}
+.def{font-size:15px;color:var(--muted);margin:-8px 0 12px}
+.mini{height:6px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}.mini>div{height:100%;background:var(--ok)}
+.sec h2{font-size:19px;margin:12px 0 2px}.sec p{margin:0 0 4px}
+.hintbtn{margin-top:8px;font-size:16px;padding:8px 12px}
+input::placeholder{color:#b8bfcc}
+.opts button.right{border:2px solid var(--ok)}
+.opt .n{color:var(--muted);margin-right:6px}
+.emo{font-size:1.3em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Spanish 1 Midterm Drill</h1>
+  <p class="sub"><b>Start with the real midterm questions at the top.</b> They are the exact questions on the test, in a mixed-up order. This teaches first, then tests. Each topic comes in groups of 5: you <b>see</b> the answer, <b>hear</b> it, and <b>copy</b> it, then you try the same 5 from memory. Misses come back a few questions later. Turn the sound up and <b>say every answer out loud</b>. 20 minutes a day beats one long night.</p>
+
+  <section id="home">
+    <div id="lvlTop"></div>
+    <div class="card">
+      <div class="decks" id="decks"></div>
+    </div>
+    <div class="card small" id="stats"></div>
+    <div class="card"><button id="showRef">Open the cheat sheet (look, then close it before you drill)</button></div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="hud" id="hud"></div>
+    <div class="count"><span id="pos"></span><span id="score"></span></div>
+    <div class="bar"><div id="barfill"></div></div>
+    <div class="card" id="itemCard"></div>
+    <div class="row"><button id="quit">Stop and go back</button></div>
+  </section>
+
+  <section id="done" class="hidden">
+    <div class="card" id="doneCard"></div>
+  </section>
+
+  <section id="refSec" class="hidden">
+    <div class="card ref" id="refCard"></div>
+    <div class="row"><button class="primary" id="closeRef">Close the cheat sheet</button></div>
+  </section>
+</main>
+
+<script>
+/* ---------- CONTENT ---------- */
+const PR = ["yo","tú","él / ella / usted","nosotros / nosotras","vosotros / vosotras","ellos / ellas / ustedes"];
+
+const ITEMS = [];
+function add(topic, o){ o.topic = topic; ITEMS.push(o); }
+
+/* ---------- THE REAL MIDTERM (exact questions from the teacher's guide; order is shuffled) ---------- */
+const REAL="The real midterm";
+const R=o=>add(REAL,o);
+/* Q1: María's letter, word by word and line by line */
+R({t:"type",q:"María's letter. What does this mean in English? <b>Hola, me llamo María.</b>",a:["Hello, my name is María","hi my name is maria","hello my name is maria","hello i am called maria","hi i am called maria","hello, i call myself maria"],say:"Hola, me llamo María.",tip:"me llamo = my name is (word for word: I call myself)."});
+R({t:"type",q:"María's letter. What does this mean in English? <b>¿Cómo estás?</b>",a:["How are you?","how are you doing"],say:"¿Cómo estás?"});
+R({t:"type",q:"María's letter. What does this mean in English? <b>Soy de México.</b>",a:["I am from Mexico.","i'm from mexico","im from mexico"],say:"Soy de México."});
+R({t:"type",q:"María's letter. What does <b>alta</b> mean?",a:["tall"],say:"alta"});
+R({t:"type",q:"María's letter. What does <b>morena</b> mean?",a:["brunette","dark-haired","dark haired","dark hair","dark","brown-haired","brown haired","dark-skinned","dark skinned"],say:"morena",tip:"Watch out: morena is NOT \"brute.\" It means brunette, dark-haired."});
+R({t:"type",q:"María's letter. What does <b>generosa</b> mean?",a:["generous"],say:"generosa",tip:"Spell it in Spanish with an A at the end for a girl: generosa (not generose)."});
+R({t:"type",q:"María's letter. What does <b>curiosa</b> mean?",a:["curious"],say:"curiosa"});
+R({t:"type",q:"María's letter. What does <b>responsable</b> mean?",a:["responsible"],say:"responsable"});
+R({t:"type",q:"María's letter. What does this mean in English? <b>¿Cómo eres?</b>",a:["What are you like?","what are you like","how are you","what're you like"],say:"¿Cómo eres?",tip:"¿Cómo eres? uses SER, so it asks what you are LIKE. ¿Cómo estás? uses ESTAR: how are you feeling."});
+R({t:"mc",q:"María's letter. Pick the right translation: <b>Soy alta y morena.</b>",a:"I am tall and dark-haired.",opts:["I am tall and dark-haired.","I am short and blonde.","I am tall and brave.","You are tall and dark-haired."],say:"Soy alta y morena."});
+R({t:"mc",q:"María's letter. Pick the right translation: <b>Soy muy generosa, curiosa y responsable.</b>",a:"I am very generous, curious and responsible.",opts:["I am very generous, curious and responsible.","I am a little generous, curious and responsible.","She is very generous, curious and responsible.","I am very serious, curious and responsible."],say:"Soy muy generosa, curiosa y responsable."});
+/* Q2: the date */
+R({t:"type",q:"Write the date in Spanish: <b>Tuesday, December 8</b>. Use: Hoy es (day of the week), el (number) de (month).",a:["Hoy es martes, el ocho de diciembre.","hoy es martes el 8 de diciembre"],tip:"Spell it: di-ci-EM-bre. Days and months are lowercase."});
+R({t:"type",q:"Write the date in Spanish: <b>Tuesday, December 1</b>. Use: Hoy es (day of the week), el (number) de (month).",a:["Hoy es martes, el uno de diciembre.","hoy es martes el primero de diciembre","hoy es martes el 1 de diciembre"],tip:"Spell it: di-ci-EM-bre (not dicimbre)."});
+/* Q3: missing numbers, days, months */
+R({t:"type",q:"Fill in the two missing words: <b>___, febrero, ___, abril</b>",a:["enero, marzo"],say:"enero, febrero, marzo, abril",tip:"e-NE-ro (January), MAR-zo (March)."});
+R({t:"type",q:"Fill in the two missing words: <b>lunes, ___, miércoles, ___, viernes</b>",a:["martes, jueves"],say:"lunes, martes, miércoles, jueves, viernes",tip:"martes ends in S, not Z. jueves starts with J: HWEH-ves."});
+R({t:"type",q:"Fill in the two missing words: <b>diez, once, doce, trece, ___, ___</b>",a:["catorce, quince"],say:"diez, once, doce, trece, catorce, quince",tip:"ca-TOR-ce (14), QUIN-ce (15)."});
+R({t:"type",q:"Fill in the two missing words: <b>diez, veinte, treinta, cuarenta, ___, sesenta, ___</b>",a:["cincuenta, setenta"],say:"diez, veinte, treinta, cuarenta, cincuenta, sesenta, setenta",tip:"cin-CUEN-ta (50): don't drop the -en-. se-TEN-ta (70)."});
+/* Q4 to Q6: articles and possessives */
+R({t:"type",q:"What do <b>el, la, los, las</b> mean?",a:["the"],say:"el, la, los, las"});
+R({t:"type",q:"What do <b>mi</b> and <b>mis</b> mean?",a:["my"],say:"mi, mis"});
+R({t:"type",q:"What do <b>su</b> and <b>sus</b> mean? (Write all of them.)",a:["his, her, their, your"],kw:[["his"],["her"],["their"]],say:"su, sus",tip:"su = his, her, their, or your (formal). Not \"hello.\""});
+/* Q7 and Q8: the pronoun chart */
+R({t:"pronchart",q:"Fill in the chart with the personal pronouns IN ORDER.",a:[["yo"],["tú"],["él","ella","usted"],["nosotros"],["vosotros"],["ellos","ellas","ustedes"]]});
+R({t:"mc",q:"Why do we use the chart?",a:"To keep the verb forms in order: each spot always matches the same person.",opts:["To keep the verb forms in order: each spot always matches the same person.","To show which words are feelings.","To list the days of the week.","To show which nouns are boys and which are girls."],why:"Left column = one person (yo, tú, él). Right column = more than one (nosotros, vosotros, ellos). The spot tells you which form to use."});
+/* Q9 to Q11: ser */
+R({t:"type",q:"What does the verb <b>ser</b> mean?",a:["to be","be"],say:"ser"});
+R({t:"type",q:"Name 3 good adjectives to use with <b>ser</b> (in Spanish).",a:["alto, inteligente, generoso"],kwn:3,kw:[["alto","alta"],["bajo","baja"],["inteligente"],["generoso","generosa"],["curioso","curiosa"],["responsable"],["simpático","simpatico","simpática","simpatica"],["divertido","divertida"],["serio","seria"],["moreno","morena"],["rubio","rubia"],["guapo","guapa"],["bonito","bonita"],["trabajador","trabajadora"],["perezoso","perezosa"],["gracioso","graciosa"],["paciente"],["deportista"],["artístico","artistico","artística","artistica"],["talentoso","talentosa"],["valiente"],["amable"],["joven"],["viejo","vieja"],["grande"],["pequeño","pequeno","pequeña","pequena"],["delgado","delgada"],["fuerte"],["tímido","timido","tímida","timida"],["sociable"],["honesto","honesta"],["creativo","creativa"]],tip:"SER adjectives describe what someone is LIKE: alto, inteligente, generoso, curioso, responsable, simpático."});
+R({t:"chart",q:"Conjugate <b>SER</b> (to be). The order must be correct to count.",a:["soy","eres","es","somos","sois","son"],tip:"Watch out: eres (not eses), somos (not somo), son (not sons)."});
+/* Q12 to Q14: estar */
+R({t:"type",q:"What does <b>estar</b> mean?",a:["to be","be"],say:"estar"});
+R({t:"type",q:"How do we use <b>estar</b> differently than ser? (two things)",a:["feelings and location"],kw:[["feel","emotion","mood"],["location","where","place","locat"]],tip:"ESTAR = how you FEEL and where you ARE (emotions + location). SER = what you are LIKE."});
+R({t:"chart",q:"Conjugate <b>ESTAR</b> (to be). The order must be correct to count.",a:["estoy","estás","está","estamos","estáis","están"],tip:"Watch out: estoy (not estay), estamos (not estsomos), estáis for vosotros."});
+/* Q15: prepositions word bank */
+const BANK="Word bank: en, encima de, cerca de, delante de, debajo de, sobre, detrás de, dentro de, de, al lado de, entre, a la derecha de, a la izquierda de, lejos de";
+[["between","entre"],["to the right of","a la derecha de"],["far from","lejos de"],["underneath","debajo de"],["in back of","detrás de"],["close to","cerca de"],["inside of","dentro de"],["in / on / at","en"],["on top of","encima de"],["above","sobre"],["in front of","delante de"],["to the left of","a la izquierda de"],["to the side of","al lado de"],["of / from","de"]].forEach(([e,s])=>
+  R({t:"type",q:`Word bank: write the Spanish for <b>${e}</b>`,a:[s],say:s,tip:BANK}));
+/* Q16: correct the sentences */
+[["Él estámos muy enojado.",["Él está muy enojado."],"él goes with está."],
+ ["Nosotras están felices.",["Nosotras estamos felices."],"nosotras goes with estamos. Keep nosotrAs: it is a group of girls."],
+ ["Yo estoy tranquilos.",["Yo estoy tranquilo.","yo estoy tranquila"],"yo is one person, so no -s: tranquilo (or tranquila)."],
+ ["Tú estais triste.",["Tú estás triste."],"tú goes with estás."],
+ ["Él está nerviosa.",["Él está nervioso.","ella está nerviosa"],"él is a boy, so -o: nervioso."],
+ ["Ellos están cansado.",["Ellos están cansados."],"ellos is more than one, so add -s: cansados."]].forEach(([w,a,why])=>
+  R({t:"type",q:`Correct the sentence: <b>${w}</b> <span class="small">(The verb must match the person. The adjective must match boy/girl and one/many.)</span>`,a,say:a[0],tip:why}));
+/* Q17, Q18 */
+R({t:"type",q:"Translate into Spanish: <b>She is very tired.</b>",a:["Ella está muy cansada."],tip:"can-SA-da (not consada). She = girl, so -a."});
+R({t:"type",q:"Translate into Spanish: <b>We are a little depressed.</b>",a:["Nosotros estamos un poco deprimidos.","nosotras estamos un poco deprimidas","estamos un poco deprimidos","estamos un poco deprimidas"],tip:"de-pri-MI-dos (not deprimos). un poco = a little."});
+/* Q19, Q20: weather */
+R({t:"type",q:"What does this mean in English? <b>Hace lluvia.</b> 🌧️",a:["It's raining.","it is raining","it's rainy","it is rainy","rain","it rains"],say:"Hace lluvia."});
+R({t:"type",q:"How do you ask <b>What's the weather?</b> in Spanish?",a:["¿Qué tiempo hace?"],tip:"¿QUÉ tiempo hace? (not \"de tiempo hace\")."});
+/* Q21 to Q24: tener */
+R({t:"type",q:"What does <b>tener</b> mean?",a:["to have","have"],say:"tener"});
+R({t:"chart",q:"Conjugate <b>TENER</b> (to have). The order must be correct to count.",a:["tengo","tienes","tiene","tenemos","tenéis","tienen"],tip:"Watch out: tienes (not tenes), tiene (not tien), tenemos (not tenemo)."});
+R({t:"type",q:"Translate into English: <b>Yo tengo siete amigos.</b>",a:["I have seven friends.","i have 7 friends"],say:"Yo tengo siete amigos."});
+R({t:"type",q:"Translate into English: <b>Él tiene seis perros y siete perritos.</b>",a:["He has six dogs and seven puppies.","he has 6 dogs and 7 puppies","he has six dogs and seven little dogs","he has 6 dogs and 7 little dogs"],say:"Él tiene seis perros y siete perritos.",tip:"Él tiene = HE has (not I have). perritos = puppies, little dogs."});
+
+/* Conjugation charts (teacher's order: yo, tú, él | nosotros, vosotros, ellos) */
+add("Conjugation charts",{t:"chart",q:"Conjugate SER (to be: who/what someone is like, where they are from)",a:["soy","eres","es","somos","sois","son"]});
+add("Conjugation charts",{t:"chart",q:"Conjugate ESTAR (to be: feelings and location)",a:["estoy","estás","está","estamos","estáis","están"]});
+add("Conjugation charts",{t:"chart",q:"Conjugate TENER (to have)",a:["tengo","tienes","tiene","tenemos","tenéis","tienen"]});
+add("Conjugation charts",{t:"pronchart",q:"Fill in the personal pronouns IN ORDER",a:[["yo"],["tú"],["él","ella","usted"],["nosotros"],["vosotros"],["ellos","ellas","ustedes"]]});
+
+/* Pronouns */
+[["I","yo"],["you (a friend, informal)","tú"],["he","él"],["she","ella"],["you (formal, one person)","usted"],["we (a mixed or all-boy group)","nosotros"],["we (an all-girl group)","nosotras"],["you all (informal, used in Spain)","vosotros"],["they (a mixed or all-boy group)","ellos"],["they (an all-girl group)","ellas"],["you all (used in Latin America)","ustedes"]]
+ .forEach(([e,s])=>add("Pronouns",{t:"type",q:`Spanish pronoun for: ${e}`,a:[s]}));
+
+/* Verb meanings */
+add("Verb meanings",{t:"type",q:"What does SER mean? (in English)",a:["to be","be"]});
+add("Verb meanings",{t:"type",q:"What does ESTAR mean? (in English)",a:["to be","be"]});
+add("Verb meanings",{t:"type",q:"What does TENER mean? (in English)",a:["to have","have"]});
+add("Verb meanings",{t:"mc",q:"We use ESTAR (not ser) for…",opts:["feelings/emotions and location","personality and where you are from","days of the week","what someone looks like"],a:"feelings/emotions and location"});
+add("Verb meanings",{t:"mc",q:"We use SER (not estar) for…",opts:["characteristics, personality, looks, and where you are FROM","how you feel today","where something is located right now","being tired or sick"],a:"characteristics, personality, looks, and where you are FROM"});
+add("Verb meanings",{t:"mc",q:"Why do we use the conjugation chart?",opts:["To match each verb form to the right person (pronoun), in order","To translate words into English","To list adjectives","To count numbers"],a:"To match each verb form to the right person (pronoun), in order"});
+
+/* Ser or estar: type the conjugated verb */
+const SE = [
+ ["Yo ___ de México.","soy","SER: where you are from."],
+ ["María ___ alta y morena.","es","SER: what someone looks like."],
+ ["Nosotros ___ muy cansados hoy.","estamos","ESTAR: a feeling (tired)."],
+ ["El libro ___ encima de la mesa.","está","ESTAR: location."],
+ ["Tú ___ generoso y responsable.","eres","SER: personality."],
+ ["Ellos ___ tristes.","están","ESTAR: an emotion."],
+ ["¿Cómo ___ tú?  (meaning: How are you?)","estás","ESTAR: how you feel."],
+ ["¿Cómo ___ tú?  (meaning: What are you like?)","eres","SER: what you are like."],
+ ["Ella ___ nerviosa.","está","ESTAR: a feeling."],
+ ["Vosotros ___ inteligentes.","sois","SER: a characteristic."],
+ ["Mi casa ___ cerca de la escuela.","está","ESTAR: location."],
+ ["Ustedes ___ de Tennessee.","son","SER: where you are from."],
+ ["Yo ___ muy contenta hoy.","estoy","ESTAR: a feeling."],
+ ["Hoy ___ martes.","es","SER: days and dates."],
+ ["El perro ___ debajo de la cama.","está","ESTAR: location."],
+ ["Nosotras ___ curiosas.","somos","SER: personality."],
+ ["Usted ___ muy simpático.","es","SER: personality."],
+ ["Los chicos ___ al lado de la puerta.","están","ESTAR: location."],
+ ["¿Tú ___ enojado?","estás","ESTAR: an emotion."],
+ ["Yo ___ alta.","soy","SER: what you look like."],
+ ["Mis amigas ___ en la clase de español.","están","ESTAR: location."],
+ ["Él ___ preocupado por el examen.","está","ESTAR: a feeling (worried)."],
+];
+SE.forEach(([q,a,w])=>add("Ser or estar?",{t:"type",q:`Fill in SER or ESTAR, conjugated: ${q}`,a:[a],why:w}));
+
+/* Agreement */
+const AG = [
+ ["Ella está muy ___ (tired).",["cansado","cansada","cansados","cansadas"],"cansada","Ella = one girl → -a."],
+ ["Nosotros estamos ___ (happy).",["feliz","felices"],"felices","Nosotros = more than one → plural."],
+ ["Él está ___ (angry).",["enojado","enojada","enojados","enojadas"],"enojado","Él = one boy → -o."],
+ ["Ellas están ___ (nervous).",["nervioso","nerviosa","nerviosos","nerviosas"],"nerviosas","Ellas = girls, plural → -as."],
+ ["Yo (a girl) estoy ___ (calm).",["tranquilo","tranquila","tranquilos","tranquilas"],"tranquila","One girl → -a."],
+ ["Los chicos están ___ (bored).",["aburrido","aburrida","aburridos","aburridas"],"aburridos","Boys, plural → -os."],
+ ["María es ___ (tall).",["alto","alta","altos","altas"],"alta","María = one girl → -a."],
+ ["Mis amigos son ___ (generous).",["generoso","generosa","generosos","generosas"],"generosos","Plural group → -os."],
+ ["Tú (a boy) eres ___ (curious).",["curioso","curiosa","curiosos","curiosas"],"curioso","One boy → -o."],
+ ["Las profesoras son ___ (responsible).",["responsable","responsables"],"responsables","Adjectives ending in -e only change for plural: add -s."],
+ ["Ellos están ___ (tired).",["cansado","cansada","cansados","cansadas"],"cansados","Ellos = plural → -os."],
+ ["Nosotras estamos un poco ___ (depressed).",["deprimido","deprimida","deprimidos","deprimidas"],"deprimidas","Nosotras = girls, plural → -as."],
+];
+AG.forEach(([q,o,a,w])=>add("Adjective agreement",{t:"mc",q,opts:o,a,why:"Adjectives match the person in GENDER and NUMBER. "+w}));
+
+/* Fix the sentence */
+const FX = [
+ ["Él estámos muy enojado.","Él está muy enojado."],
+ ["Nosotras están felices.","Nosotras estamos felices."],
+ ["Yo estoy tranquilos.",["Yo estoy tranquilo.","Yo estoy tranquila."]],
+ ["Tú estais triste.","Tú estás triste."],
+ ["Él está nerviosa.","Él está nervioso."],
+ ["Ellos están cansado.","Ellos están cansados."],
+ ["Ella es muy cansada hoy.","Ella está muy cansada hoy."],
+ ["Yo estoy de México.","Yo soy de México."],
+];
+FX.forEach(([q,a])=>add("Fix the sentence",{t:"type",q:`Rewrite it correctly: ${q}`,a:[].concat(a),why:"Check two things: the verb matches the person, and the adjective matches in gender and number."}));
+
+/* Prepositions of location */
+const PREP = [["between","entre"],["to the right of","a la derecha de"],["far from","lejos de"],["underneath","debajo de"],["in back of / behind","detrás de"],["close to / near","cerca de"],["inside of","dentro de"],["in / on / at","en"],["on top of","encima de"],["above / over","sobre"],["in front of","delante de"],["to the left of","a la izquierda de"],["to the side of / next to","al lado de"],["of / from","de"]];
+PREP.forEach(([e,s])=>{
+  add("Prepositions of location",{t:"type",q:`Spanish for: ${e}`,a:[s]});
+  add("Prepositions of location",{t:"type",q:`English for: ${s}`,a:e.split(" / ").concat([e])});
+});
+[["El gato está ___ la mesa. (under)","debajo de"],["La mochila está ___ la puerta. (behind)","detrás de"],["Yo estoy ___ mi casa. (far from)","lejos de"],["El libro está ___ la mochila. (inside of)","dentro de"],["Tú estás ___ Ana y Luis. (between)","entre"],["La escuela está ___ la iglesia. (next to)","al lado de"]]
+ .forEach(([q,a])=>add("Prepositions of location",{t:"type",q:`Fill in: ${q}`,a:[a]}));
+
+/* Numbers */
+const NUM = {0:"cero",1:"uno",2:"dos",3:"tres",4:"cuatro",5:"cinco",6:"seis",7:"siete",8:"ocho",9:"nueve",10:"diez",11:"once",12:"doce",13:"trece",14:"catorce",15:"quince",16:"dieciséis",17:"diecisiete",18:"dieciocho",19:"diecinueve",20:"veinte",30:"treinta",40:"cuarenta",50:"cincuenta",60:"sesenta",70:"setenta",80:"ochenta",90:"noventa",100:"cien"};
+Object.entries(NUM).forEach(([n,w])=>add("Numbers",{t:"type",q:`Write the number in Spanish: ${n}`,a:[w]}));
+[["diez, once, doce, trece, ___","catorce"],["trece, catorce, ___","quince"],["diez, veinte, treinta, cuarenta, ___","cincuenta"],["cuarenta, cincuenta, sesenta, ___","setenta"],["setenta, ochenta, ___","noventa"]]
+ .forEach(([q,a])=>add("Numbers",{t:"type",q:`What comes next? ${q}`,a:[a]}));
+
+/* Days and months */
+const DAYS=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+const DAYS_EN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const MON=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MON_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+DAYS.forEach((d,i)=>add("Days and months",{t:"type",q:`Spanish for: ${DAYS_EN[i]}`,a:[d],why:"Days are lowercase in Spanish."}));
+MON.forEach((m,i)=>add("Days and months",{t:"type",q:`Spanish for: ${MON_EN[i]}`,a:m==="septiembre"?["septiembre","setiembre"]:[m],why:"Months are lowercase in Spanish."}));
+[["lunes, ___, miércoles","martes"],["miércoles, ___, viernes","jueves"],["viernes, ___, domingo","sábado"],["___, febrero, marzo","enero"],["febrero, ___, abril","marzo"],["octubre, ___, diciembre","noviembre"]]
+ .forEach(([q,a])=>add("Days and months",{t:"type",q:`Fill in the missing word: ${q}`,a:[a]}));
+
+/* Writing the date */
+const DATES=[["Tuesday, December 8","martes","ocho","8","diciembre"],["Monday, December 7","lunes","siete","7","diciembre"],["Friday, March 15","viernes","quince","15","marzo"],["Wednesday, October 20","miércoles","veinte","20","octubre"],["Sunday, January 10","domingo","diez","10","enero"],["Thursday, May 30","jueves","treinta","30","mayo"]];
+DATES.forEach(([e,d,nw,nd,m])=>add("Writing the date",{t:"type",q:`Write it in Spanish using the format "Hoy es (day), el (number) de (month)": ${e}`,a:[`hoy es ${d} el ${nw} de ${m}`,`hoy es ${d} el ${nd} de ${m}`],why:`Pattern: Hoy es ${d}, el ${nd} de ${m}. Day and month are lowercase, and don't forget "de".`}));
+
+/* Articles and possessives */
+const ART=[
+ ["What do el, la, los, las mean?",["the","a / an","my","some"],"the","el (masc. singular), la (fem. singular), los (masc. plural), las (fem. plural) all mean THE."],
+ ["What do un, una mean?",["a / an","the","some","my"],"a / an","un = a (masc.), una = a (fem.)."],
+ ["What do unos, unas mean?",["some","the","a / an","your"],"some","unos/unas = some."],
+ ["___ libro (the book)",["el","la","los","las"],"el","libro is masculine singular."],
+ ["___ casas (the houses)",["el","la","los","las"],"las","casas is feminine plural."],
+ ["___ mesa (the table)",["el","la","los","las"],"la","mesa is feminine singular."],
+ ["___ perros (the dogs)",["el","la","los","las"],"los","perros is masculine plural."],
+ ["___ amiga (a friend, female)",["un","una","unos","unas"],"una","feminine singular."],
+ ["___ chicos (some boys)",["un","una","unos","unas"],"unos","masculine plural."],
+ ["What do mi and mis mean?",["my","your","his/her","our"],"my","mi = my (one thing), mis = my (more than one)."],
+ ["What do tu and tus mean? (no accent)",["your (informal)","you","my","their"],"your (informal)","tu/tus without an accent = your. tú WITH an accent = you."],
+ ["What do su and sus mean?",["his / her / their / your (formal)","my","our","the"],"his / her / their / your (formal)","su/sus can mean his, her, its, their, or your (formal)."],
+ ["What do nuestro, nuestra, nuestros, nuestras mean?",["our","your","their","my"],"our","They match the THING owned: nuestra casa, nuestros libros."],
+ ["___ libros (MY books)",["mi","mis","su","sus"],"mis","More than one book → mis."],
+ ["___ perro (HER dog)",["su","sus","mi","tu"],"su","One dog → su."],
+ ["___ casa (OUR house)",["nuestro","nuestra","nuestros","nuestras"],"nuestra","casa is feminine singular."],
+ ["___ amigos (YOUR friends, informal)",["tu","tus","tú","su"],"tus","More than one → tus (no accent)."],
+ ["___ padres (THEIR parents)",["su","sus","mis","nuestros"],"sus","More than one → sus."],
+];
+ART.forEach(([q,o,a,w])=>add("Articles and possessives",{t:"mc",q,opts:o,a,why:w}));
+
+/* Vocabulary: feelings and descriptions */
+const FEM={"happy": "😀", "sad": "😢", "tired": "😴", "angry": "😠", "nervous": "😬", "calm": "😌", "depressed": "😞", "bored": "🥱", "worried": "😟", "sick": "🤒"};
+const FEEL=[["happy","contento",["contento","contenta","feliz"]],["sad","triste",["triste"]],["tired","cansado",["cansado","cansada"]],["angry","enojado",["enojado","enojada"]],["nervous","nervioso",["nervioso","nerviosa"]],["calm","tranquilo",["tranquilo","tranquila"]],["depressed","deprimido",["deprimido","deprimida"]],["bored","aburrido",["aburrido","aburrida"]],["worried","preocupado",["preocupado","preocupada"]],["sick","enfermo",["enfermo","enferma"]]];
+FEEL.forEach(([e,s,acc])=>{ add("Vocab: feelings (estar)",{t:"type",q:`Spanish for the feeling: ${e} <span class="emo">${FEM[e]}</span>`,a:acc}); add("Vocab: feelings (estar)",{t:"type",q:`English for: ${s}`,a:[e]}); });
+const DESC=[["tall","alto",["alto","alta"]],["short (height)","bajo",["bajo","baja"]],["dark-haired / brunette","moreno",["moreno","morena"]],["blond","rubio",["rubio","rubia"]],["generous","generoso",["generoso","generosa"]],["curious","curioso",["curioso","curiosa"]],["responsible","responsable",["responsable"]],["nice / friendly","simpático",["simpático","simpática"]],["intelligent","inteligente",["inteligente"]],["hardworking","trabajador",["trabajador","trabajadora"]],["lazy","perezoso",["perezoso","perezosa"]],["funny / fun","divertido",["divertido","divertida","cómico","cómica"]]];
+DESC.forEach(([e,s,acc])=>{ add("Vocab: descriptions (ser)",{t:"type",q:`Spanish for the trait: ${e}`,a:acc}); add("Vocab: descriptions (ser)",{t:"type",q:`English for: ${s}`,a:e.split(" / ").concat([e])}); });
+
+/* Weather */
+const WX=[["Hace calor.","It's hot."],["Hace frío.","It's cold."],["Hace sol.","It's sunny."],["Hace viento.","It's windy."],["Hace fresco.","It's cool."],["Hace buen tiempo.","The weather is nice."],["Hace mal tiempo.","The weather is bad."],["Hace lluvia. / Llueve.","It's rainy. / It's raining."],["Nieva.","It's snowing."],["Está nublado.","It's cloudy."],["¿Qué tiempo hace?","What's the weather like?"]];
+const WXEN = WX.map(w=>w[1]);
+WX.forEach(([s,e],i)=>{
+  const others = WXEN.filter(x=>x!==e).sort(()=>Math.random()-.5).slice(0,3);
+  add("Weather",{t:"mc",q:`What does this mean? ${s}`,opts:[e,...others],a:e});
+});
+[["It's hot.","hace calor"],["It's cold.","hace frío"],["It's sunny.","hace sol"],["It's windy.","hace viento"],["What's the weather like?","qué tiempo hace"],["It's cloudy.","está nublado"]]
+ .forEach(([e,s])=>add("Weather",{t:"type",q:`Write in Spanish: ${e} <span class="emo">${{"It's hot.": "🥵", "It's cold.": "🥶", "It's sunny.": "☀️", "It's windy.": "🌬️", "What's the weather like?": "🤔", "It's cloudy.": "☁️"}[e]}</span>`,a:[s]}));
+
+/* Translations (multiple choice so they can self-check) */
+const TR=[
+ ["Hola, me llamo María. ¿Cómo estás?",["Hello, my name is María. How are you?","Hello, I am María. What are you like?","Hello, I call María. Where are you?"],"Hello, my name is María. How are you?"],
+ ["Soy de México. Soy alta y morena.",["I am from Mexico. I am tall and dark-haired.","I am in Mexico. I am tall and blond.","I am from Mexico. I am short and dark-haired."],"I am from Mexico. I am tall and dark-haired."],
+ ["Soy muy generosa, curiosa y responsable. ¿Cómo eres?",["I am very generous, curious, and responsible. What are you like?","I am very generous, curious, and responsible. How are you?","I am generous. Where are you from?"],"I am very generous, curious, and responsible. What are you like?"],
+ ["Yo tengo siete amigos.",["I have seven friends.","I am seven friends.","He has seven friends."],"I have seven friends."],
+ ["Él tiene seis perros y siete perritos.",["He has six dogs and seven puppies.","I have six dogs and seven puppies.","He has seven dogs and six puppies."],"He has six dogs and seven puppies."],
+ ["She is very tired.",["Ella está muy cansada.","Ella es muy cansada.","Ella está muy cansado."],"Ella está muy cansada."],
+ ["We are a little depressed.",["Estamos un poco deprimidos.","Somos un poco deprimidos.","Estamos un poco deprimido."],"Estamos un poco deprimidos."],
+ ["The cat is under the table.",["El gato está debajo de la mesa.","El gato es debajo de la mesa.","El gato está encima de la mesa."],"El gato está debajo de la mesa."],
+ ["My friends are funny.",["Mis amigos son divertidos.","Mis amigos están divertidos.","Mi amigos son divertido."],"Mis amigos son divertidos."],
+ ["Tengo dieciséis años.",["I am sixteen years old.","I have sixteen friends.","I am six years old."],"I am sixteen years old."],
+ ["Nosotros tenemos una casa cerca de la escuela.",["We have a house close to the school.","We are a house near the school.","They have a house far from the school."],"We have a house close to the school."],
+ ["Is it cold? No, it's hot.",["¿Hace frío? No, hace calor.","¿Está frío? No, es calor.","¿Hace calor? No, hace frío."],"¿Hace frío? No, hace calor."],
+];
+TR.forEach(([q,o,a])=>add("Translations",{t:"mc",q:`Pick the correct translation: ${q}`,opts:o,a,why:"Read each choice word by word. Watch for ser vs estar and endings."}));
+
+/* ---------- ENGINE ---------- */
+const DEFS = {
+ "Conjugation charts":"Conjugating = changing a verb so it matches the person (I, you, he...).",
+ "Pronouns":"A pronoun is a word that takes the place of a name: I, you, she, we.",
+ "Verb meanings":"A verb is an action or a \"being\" word: to be, to have.",
+ "Ser or estar?":"Both verbs mean \"to be.\" Pick the right verb, then the right form.",
+ "Adjective agreement":"An adjective is a describing word. Its ending matches the person: -o, -a, -os, -as.",
+ "Fix the sentence":"Find the mistake: the wrong verb form or the wrong adjective ending.",
+ "Prepositions of location":"A preposition of location is a word that tells WHERE something is.",
+ "Days and months":"Days and months are lowercase in Spanish.",
+ "Writing the date":"Hoy es (day), el (number) de (month).",
+ "Articles and possessives":"Articles = the, a, some. Possessives = words that show who owns something: my, your, our.",
+ "Vocab: feelings (estar)":"Feelings use ESTAR.",
+ "Vocab: descriptions (ser)":"Descriptions use SER."
+};
+ITEMS.forEach(it=>it.id = it.topic+"|"+it.q);
+ITEMS.forEach(it=>{
+  if(it.say!==undefined) return;
+  const q=it.q;
+  if(it.t==="chart") it.say=it.a.join(", ");
+  else if(it.t==="pronchart") it.say="yo, tú, él, ella, usted, nosotros, vosotros, ellos, ellas, ustedes";
+  else if(/^English for: /.test(q)) it.say=q.replace(/^English for: /,"");
+  else if(/^What does this mean\? /.test(q)) it.say=q.replace(/^What does this mean\? /,"");
+  else if(it.t==="type" && q.includes("___")) it.say=q.slice(q.indexOf(": ")+2).replace(/\(.*?\)/g,"").replace("___",it.a[0]).trim();
+  else if(it.t==="type" && it.topic!=="Verb meanings") it.say=it.a[0];
+  else if(it.topic==="Translations"){ const src=q.replace(/^Pick the correct translation: /,""); it.say=/[¿¡ñáéíóú]|^(Hola|Soy|Yo|Él|Tengo|Nosotros)/.test(src)?src:it.a; }
+  else if((it.topic==="Adjective agreement"||it.topic==="Articles and possessives") && q.includes("___")) it.say=q.replace(/\(.*?\)/g,"").replace("___",it.a).trim();
+  else it.say="";
+});
+const TOPICS=[...new Set(ITEMS.map(i=>i.topic))];
+const LS="spanish_midterm_drill_v3";
+const AUD={"p": {"Hola,": "p0", "me llamo María.": "p1", "¿Cómo estás?": "p2", "Soy de México.": "p3", "alta": "p4", "morena": "p5", "generosa": "p6", "curiosa": "p7", "responsable": "p8", "¿Cómo eres?": "p9", "Soy alta y morena.": "p10", "Soy muy generosa,": "p11", "curiosa y responsable.": "p12", "Hoy es martes,": "p13", "el ocho de diciembre.": "p14", "el uno de diciembre.": "p15", "enero,": "p16", "febrero,": "p17", "marzo,": "p18", "abril": "p19", "lunes,": "p20", "martes,": "p21", "miércoles,": "p22", "jueves,": "p23", "viernes": "p24", "diez,": "p25", "once,": "p26", "doce,": "p27", "trece,": "p28", "catorce,": "p29", "quince": "p30", "veinte,": "p31", "treinta,": "p32", "cuarenta,": "p33", "cincuenta,": "p34", "sesenta,": "p35", "setenta": "p36", "el,": "p37", "la,": "p38", "los,": "p39", "las": "p40", "mi,": "p41", "mis": "p42", "su,": "p43", "sus": "p44", "yo,": "p45", "tú,": "p46", "él,": "p47", "ella,": "p48", "usted,": "p49", "nosotros,": "p50", "vosotros,": "p51", "ellos,": "p52", "ellas,": "p53", "ustedes": "p54", "ser": "p55", "alto,": "p56", "inteligente,": "p57", "generoso": "p58", "soy,": "p59", "eres,": "p60", "es,": "p61", "somos,": "p62", "sois,": "p63", "son": "p64", "estar": "p65", "feelings and location": "p66", "estoy,": "p67", "estás,": "p68", "está,": "p69", "estamos,": "p70", "estáis,": "p71", "están": "p72", "entre": "p73", "a la derecha de": "p74", "lejos de": "p75", "debajo de": "p76", "detrás de": "p77", "cerca de": "p78", "dentro de": "p79", "en": "p80", "encima de": "p81", "sobre": "p82", "delante de": "p83", "a la izquierda de": "p84", "al lado de": "p85", "de": "p86", "Él está muy enojado.": "p87", "Nosotras estamos felices.": "p88", "Yo estoy tranquilo.": "p89", "Tú estás triste.": "p90", "Él está nervioso.": "p91", "Ellos están cansados.": "p92", "Ella está muy cansada.": "p93", "Nosotros estamos un poco deprimidos.": "p94", "Hace lluvia.": "p95", "¿Qué tiempo hace?": "p96", "tener": "p97", "tengo,": "p98", "tienes,": "p99", "tiene,": "p100", "tenemos,": "p101", "tenéis,": "p102", "tienen": "p103", "Yo tengo siete amigos.": "p104", "Él tiene seis perros y siete perritos.": "p105", "yo": "p106", "tú": "p107", "él": "p108", "ella": "p109", "usted": "p110", "nosotros": "p111", "nosotras": "p112", "vosotros": "p113", "ellos": "p114", "ellas": "p115", "Yo soy de México.": "p116", "María es alta y morena.": "p117", "Nosotros estamos muy cansados hoy.": "p118", "El libro está encima de la mesa.": "p119", "Tú eres generoso y responsable.": "p120", "Ellos están tristes.": "p121", "¿Cómo estás tú?": "p122", "¿Cómo eres tú?": "p123", "Ella está nerviosa.": "p124", "Vosotros sois inteligentes.": "p125", "Mi casa está cerca de la escuela.": "p126", "Ustedes son de Tennessee.": "p127", "Yo estoy muy contenta hoy.": "p128", "Hoy es martes.": "p129", "El perro está debajo de la cama.": "p130", "Nosotras somos curiosas.": "p131", "Usted es muy simpático.": "p132", "Los chicos están al lado de la puerta.": "p133", "¿Tú estás enojado?": "p134", "Yo soy alta.": "p135", "Mis amigas están en la clase de español.": "p136", "Él está preocupado por el examen.": "p137", "Ella está muy cansada .": "p138", "Nosotros estamos felices .": "p139", "Él está enojado .": "p140", "Ellas están nerviosas .": "p141", "Yo  estoy tranquila .": "p142", "Los chicos están aburridos .": "p143", "María es alta .": "p144", "Mis amigos son generosos .": "p145", "Tú  eres curioso .": "p146", "Las profesoras son responsables .": "p147", "Ellos están cansados .": "p148", "Nosotras estamos un poco deprimidas .": "p149", "Ella está muy cansada hoy.": "p150", "El gato está debajo de la mesa.": "p151", "La mochila está detrás de la puerta.": "p152", "Yo estoy lejos de mi casa.": "p153", "El libro está dentro de la mochila.": "p154", "Tú estás entre Ana y Luis.": "p155", "La escuela está al lado de la iglesia.": "p156", "cero": "p157", "uno": "p158", "dos": "p159", "tres": "p160", "cuatro": "p161", "cinco": "p162", "seis": "p163", "siete": "p164", "ocho": "p165", "nueve": "p166", "diez": "p167", "once": "p168", "doce": "p169", "trece": "p170", "catorce": "p171", "dieciséis": "p172", "diecisiete": "p173", "dieciocho": "p174", "diecinueve": "p175", "veinte": "p176", "treinta": "p177", "cuarenta": "p178", "cincuenta": "p179", "sesenta": "p180", "ochenta": "p181", "noventa": "p182", "cien": "p183", "hat comes next?": "p184", "setenta,": "p185", "ochenta,": "p186", "lunes": "p187", "martes": "p188", "miércoles": "p189", "jueves": "p190", "sábado": "p191", "domingo": "p192", "enero": "p193", "febrero": "p194", "marzo": "p195", "mayo": "p196", "junio": "p197", "julio": "p198", "agosto": "p199", "septiembre": "p200", "octubre": "p201", "noviembre": "p202", "diciembre": "p203", "viernes,": "p204", "sábado,": "p205", "octubre,": "p206", "noviembre,": "p207", "hoy es martes el ocho de diciembre": "p208", "hoy es lunes el siete de diciembre": "p209", "hoy es viernes el quince de marzo": "p210", "hoy es miércoles el veinte de octubre": "p211", "hoy es domingo el diez de enero": "p212", "hoy es jueves el treinta de mayo": "p213", "el libro": "p214", "las casas": "p215", "la mesa": "p216", "los perros": "p217", "una amiga": "p218", "unos chicos": "p219", "mis libros": "p220", "su perro": "p221", "nuestra casa": "p222", "tus amigos": "p223", "sus padres": "p224", "contento": "p225", "triste": "p226", "cansado": "p227", "enojado": "p228", "nervioso": "p229", "tranquilo": "p230", "deprimido": "p231", "aburrido": "p232", "preocupado": "p233", "enfermo": "p234", "alto": "p235", "bajo": "p236", "moreno": "p237", "rubio": "p238", "curioso": "p239", "simpático": "p240", "inteligente": "p241", "trabajador": "p242", "perezoso": "p243", "divertido": "p244", "Hace calor.": "p245", "Hace frío.": "p246", "Hace sol.": "p247", "Hace viento.": "p248", "Hace fresco.": "p249", "Hace buen tiempo.": "p250", "Hace mal tiempo.": "p251", "Llueve.": "p252", "Nieva.": "p253", "Está nublado.": "p254", "hace calor": "p255", "hace frío": "p256", "hace sol": "p257", "hace viento": "p258", "qué tiempo hace": "p259", "está nublado": "p260", "Estamos un poco deprimidos.": "p261", "Mis amigos son divertidos.": "p262", "Tengo dieciséis años.": "p263", "Nosotros tenemos una casa cerca de la escuela.": "p264", "¿Hace frío?": "p265", "No,": "p266", "hace calor.": "p267"}, "w": {"Hola": "w0", "me": "w1", "llamo": "w2", "María": "w3", "Cómo": "w4", "estás": "w5", "Soy": "w6", "de": "w7", "México": "w8", "alta": "w9", "morena": "w10", "generosa": "w11", "curiosa": "w12", "responsable": "w13", "eres": "w14", "y": "w15", "muy": "w16", "Hoy": "w17", "es": "w18", "martes": "w19", "el": "w20", "ocho": "w21", "diciembre": "w22", "uno": "w23", "enero": "w24", "febrero": "w25", "marzo": "w26", "abril": "w27", "lunes": "w28", "miércoles": "w29", "jueves": "w30", "viernes": "w31", "diez": "w32", "once": "w33", "doce": "w34", "trece": "w35", "catorce": "w36", "quince": "w37", "veinte": "w38", "treinta": "w39", "cuarenta": "w40", "cincuenta": "w41", "sesenta": "w42", "setenta": "w43", "la": "w44", "los": "w45", "las": "w46", "mi": "w47", "mis": "w48", "su": "w49", "sus": "w50", "yo": "w51", "tú": "w52", "él": "w53", "ella": "w54", "usted": "w55", "nosotros": "w56", "vosotros": "w57", "ellos": "w58", "ellas": "w59", "ustedes": "w60", "ser": "w61", "alto": "w62", "inteligente": "w63", "generoso": "w64", "soy": "w65", "somos": "w66", "sois": "w67", "son": "w68", "estar": "w69", "feelings": "w70", "and": "w71", "location": "w72", "estoy": "w73", "está": "w74", "estamos": "w75", "estáis": "w76", "están": "w77", "entre": "w78", "a": "w79", "derecha": "w80", "lejos": "w81", "debajo": "w82", "detrás": "w83", "cerca": "w84", "dentro": "w85", "en": "w86", "encima": "w87", "sobre": "w88", "delante": "w89", "izquierda": "w90", "al": "w91", "lado": "w92", "Él": "w93", "enojado": "w94", "Nosotras": "w95", "felices": "w96", "Yo": "w97", "tranquilo": "w98", "Tú": "w99", "triste": "w100", "nervioso": "w101", "Ellos": "w102", "cansados": "w103", "Ella": "w104", "cansada": "w105", "Nosotros": "w106", "un": "w107", "poco": "w108", "deprimidos": "w109", "Hace": "w110", "lluvia": "w111", "Qué": "w112", "tiempo": "w113", "hace": "w114", "tener": "w115", "tengo": "w116", "tienes": "w117", "tiene": "w118", "tenemos": "w119", "tenéis": "w120", "tienen": "w121", "siete": "w122", "amigos": "w123", "seis": "w124", "perros": "w125", "perritos": "w126", "nosotras": "w127", "hoy": "w128", "El": "w129", "libro": "w130", "mesa": "w131", "tristes": "w132", "nerviosa": "w133", "Vosotros": "w134", "inteligentes": "w135", "Mi": "w136", "casa": "w137", "escuela": "w138", "Ustedes": "w139", "Tennessee": "w140", "contenta": "w141", "perro": "w142", "cama": "w143", "curiosas": "w144", "Usted": "w145", "simpático": "w146", "Los": "w147", "chicos": "w148", "puerta": "w149", "Mis": "w150", "amigas": "w151", "clase": "w152", "español": "w153", "preocupado": "w154", "por": "w155", "examen": "w156", "Ellas": "w157", "nerviosas": "w158", "tranquila": "w159", "aburridos": "w160", "generosos": "w161", "curioso": "w162", "Las": "w163", "profesoras": "w164", "responsables": "w165", "deprimidas": "w166", "gato": "w167", "La": "w168", "mochila": "w169", "Ana": "w170", "Luis": "w171", "iglesia": "w172", "cero": "w173", "dos": "w174", "tres": "w175", "cuatro": "w176", "cinco": "w177", "nueve": "w178", "dieciséis": "w179", "diecisiete": "w180", "dieciocho": "w181", "diecinueve": "w182", "ochenta": "w183", "noventa": "w184", "cien": "w185", "hat": "w186", "comes": "w187", "next": "w188", "sábado": "w189", "domingo": "w190", "mayo": "w191", "junio": "w192", "julio": "w193", "agosto": "w194", "septiembre": "w195", "octubre": "w196", "noviembre": "w197", "casas": "w198", "una": "w199", "amiga": "w200", "unos": "w201", "libros": "w202", "nuestra": "w203", "tus": "w204", "padres": "w205", "contento": "w206", "cansado": "w207", "deprimido": "w208", "aburrido": "w209", "enfermo": "w210", "bajo": "w211", "moreno": "w212", "rubio": "w213", "trabajador": "w214", "perezoso": "w215", "divertido": "w216", "calor": "w217", "frío": "w218", "sol": "w219", "viento": "w220", "fresco": "w221", "buen": "w222", "mal": "w223", "Llueve": "w224", "Nieva": "w225", "Está": "w226", "nublado": "w227", "qué": "w228", "Estamos": "w229", "divertidos": "w230", "Tengo": "w231", "años": "w232", "No": "w233"}};
+let store=Object.assign({miss:{},known:{},rounds:0,sound:true}, JSON.parse(localStorage.getItem(LS)||"{}"));
+function save(){ localStorage.setItem(LS, JSON.stringify(store)); }
+/* ---- Game layer: points, streaks, levels. Nothing is ever taken away for a miss. ---- */
+const LEVELS=[[0,"Principiante","Beginner"],[150,"Estudiante","Student"],[400,"Aventurera","Adventurer"],[800,"Exploradora","Explorer"],[1300,"Estrella","Star"],[2000,"Campeona","Champion"],[3000,"Maestra","Master"]];
+let streak=0, runPts=0;
+function levelOf(p){ let i=0; LEVELS.forEach((l,ix)=>{ if(p>=l[0]) i=ix; }); return i; }
+function levelHTML(){ const p=store.pts||0,i=levelOf(p),nx=LEVELS[i+1]; const pct=nx?Math.round(100*(p-LEVELS[i][0])/(nx[0]-LEVELS[i][0])):100;
+  return `<div class="lvl"><b>⭐ ${p} points</b> · Level ${i+1}: <b>${LEVELS[i][1]}</b> <span class="small">(${LEVELS[i][2]})</span> · 🔥 Best streak: <b>${store.best||0}</b>
+   <div class="mini"><div style="width:${pct}%"></div></div><span class="small">${nx?`${nx[0]-p} points to ${nx[1]} (${nx[2]})`:"Top level reached. ¡Felicidades!"}</span></div>`; }
+function hud(popWhat){ const e=$("hud"); if(!e) return; const p=store.pts||0;
+  e.innerHTML=`<span class="${popWhat==="pts"||popWhat==="both"?"pop":""}">⭐ ${p} points</span><span class="${streak>=3?"hot ":""}${popWhat==="both"?"pop":""}">🔥 Streak: ${streak}</span><span>Level ${levelOf(p)+1}: ${LEVELS[levelOf(p)][1]}</span>`; }
+function ding(up){ if(!store.sound) return; try{ const C=window.AudioContext||window.webkitAudioContext; if(!C) return; const a=ding.c||(ding.c=new C()); const t=a.currentTime;
+  (up?[660,880,1320]:[660,880]).forEach((f,i)=>{ const o=a.createOscillator(),g=a.createGain(); o.frequency.value=f; o.type="sine"; g.gain.setValueAtTime(.0001,t+i*.09); g.gain.exponentialRampToValueAtTime(.12,t+i*.09+.02); g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.22); o.connect(g); g.connect(a.destination); o.start(t+i*.09); o.stop(t+i*.09+.25); }); }catch(e){} }
+function confetti(n){ if(typeof document==="undefined") return; const em=["🎉","⭐","✨","🌟","💃","🪅"]; for(let i=0;i<(n||18);i++){ const d=document.createElement("div"); d.className="conf"; d.textContent=em[i%em.length]; d.style.left=(Math.random()*96)+"vw"; d.style.animationDelay=(Math.random()*.5)+"s"; document.body.appendChild(d); setTimeout(()=>d.remove(),2400); } }
+/* Award points for a from-memory answer. Returns the text to show beside "Correct!". */
+function award(ok,hinted){ if(!ok){ streak=0; hud(); return ""; }
+  if(hinted){ store.pts=(store.pts||0)+5; runPts+=5; save(); hud("pts"); return `<span class="gain">+5</span>`; }
+  const before=levelOf(store.pts||0); streak++; const bonus=Math.min(streak-1,5)*2, g=10+bonus;
+  store.pts=(store.pts||0)+g; runPts+=g; if(streak>(store.best||0)) store.best=streak; save(); hud("both");
+  const up=levelOf(store.pts)>before; let extra="";
+  if(up){ confetti(26); extra=` <b>Level up! You are now ${LEVELS[levelOf(store.pts)][1]}.</b>`; }
+  else if([3,5,10,15,20].includes(streak)){ confetti(12); extra=` <b>🔥 ${streak} in a row!</b>`; }
+  ding(up||[5,10,15,20].includes(streak));
+  return `<span class="gain">+${g}${bonus?` (streak bonus +${bonus})`:""}</span>${extra}`; }
+
+function strip(s){ return s.normalize("NFC").toLowerCase().replace(/[¿?¡!.,;:"“”()]/g," ").replace(/\s+/g," ").trim(); }
+function deacc(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function judge(input, accepted){
+  const x=strip(input); if(!x) return "bad";
+  const acc=accepted.map(strip);
+  if(acc.includes(x)) return "ok";
+  if(acc.map(deacc).includes(deacc(x))) return "close";
+  return "bad";
+}
+function kwJudge(input,it){
+  const x=deacc(strip(input)); if(!x) return "bad";
+  const hits=it.kw.filter(g=>g.some(w=>x.includes(deacc(strip(w))))).length;
+  return hits>=(it.kwn||it.kw.length)?"ok":"bad";
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const $=id=>document.getElementById(id);
+function show(id){ ["home","quiz","done","refSec"].forEach(s=>$(s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+function home(){ stopSay(); renderHome(); show("home"); }
+
+/* --- sound: the computer reads the Spanish aloud (built-in Mac voice, works offline) --- */
+let ES=null;
+/* Rank Spanish voices so the most natural-sounding one is picked first.
+   Neural voices: Edge "Online (Natural)", Google, Apple Premium/Enhanced/Siri. Novelty Mac voices (Grandma, Rocko...) go last. */
+const NOVELTY=/\b(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bubbles|Bells|Boing|Jester|Organ|Trinoids|Whisper|Zarvox|Bad News|Good News|Albert|Cellos|Wobble|Superstar|Junior|Ralph|Fred|Kathy)\b/i;
+function voiceScore(x){ let n=0; const nm=x.name;
+  if(/natural/i.test(nm)) n+=100; if(/online/i.test(nm)) n+=40; if(/neural|premium|siri/i.test(nm)) n+=80; if(/enhanced|mejorad/i.test(nm)) n+=60;
+  if(/google/i.test(nm)) n+=50; if(/Paulina|M[oó]nica|Juan|Jorge|Dalia|Marisol|Sabina|Diego|Isabela|Elvira|Alvaro|Paloma|Ximena/i.test(nm)) n+=20;
+  if(/^es-(MX|US)/i.test(x.lang)) n+=15; else if(/^es-419|^es-ES/i.test(x.lang)) n+=8;
+  if(NOVELTY.test(nm)) n-=200; return n; }
+let VOICES=[];
+function pickVoice(){ VOICES=speechSynthesis.getVoices().filter(x=>/^es/i.test(x.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  ES=(store.voice&&VOICES.find(x=>x.name===store.voice))||VOICES[0]||null;
+  const sel=document.getElementById("vsel"); if(sel) fillVoiceSel(sel); }
+function fillVoiceSel(sel){ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); sel.innerHTML=VOICES.length?VOICES.map((v,i)=>`<option value="${esc(v.name)}"${ES&&v.name===ES.name?" selected":""}>${i<3&&voiceScore(v)>=50?"★ ":""}${esc(v.name)} (${v.lang})</option>`).join(""):`<option>No Spanish voice on this computer</option>`; }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+const SPEEDS=[["Normal",0.85,250],["Slow",0.65,700],["Extra slow",0.5,1100]];
+let sayGen=0;
+let curAudio=null;
+function stopSay(){ ++sayGen; if(curAudio){ try{curAudio.pause();}catch(e){} curAudio=null; } if('speechSynthesis' in window) speechSynthesis.cancel(); }
+/* Built-in recordings first (same voice on every computer); the browser voice only if a recording is missing. */
+function speakParts(parts,rate,gap,kind){ stopSay(); const g=sayGen; let i=0; const map=AUD[kind||"p"]||{};
+  const pr=kind==="w"?1:(rate>=0.85?1:rate>=0.65?0.85:0.72);
+  const step=()=>{ if(g!==sayGen||i>=parts.length) return; const t=parts[i++], f=map[t]; const nx=()=>{ if(g===sayGen) setTimeout(step,gap); };
+    const tts=()=>{ if(!('speechSynthesis' in window)) return nx(); const u=new SpeechSynthesisUtterance(t); u.lang=ES?ES.lang:"es-MX"; if(ES) u.voice=ES; u.rate=rate; u.onend=nx; speechSynthesis.speak(u); };
+    if(!f) return tts();
+    const au=new Audio("audio/"+f+".m4a"); curAudio=au; au.playbackRate=pr; au.preservesPitch=true; au.onended=nx; au.onerror=tts; const p=au.play(); if(p&&p.catch) p.catch(()=>{}); };
+  step(); }
+/* Phrase by phrase: split at commas, periods, slashes, question marks, so each piece is said on its own with a pause after it. */
+function say(t){ if(!t) return; const sp=SPEEDS[store.speed??1];
+  const parts=String(t).split(/(?<=[,.;:!?\/|])\s*|\s+\/\s+/).map(x=>x.replace(/[\/|]/g,"").trim()).filter(Boolean);
+  speakParts(parts,sp[1],sp[2]); }
+/* Word by word: every word alone, very slow, with a long pause. */
+function sayWords(t){ if(!t) return; const parts=String(t).replace(/[¿?¡!.,;:\/|]/g," ").split(/\s+/).filter(Boolean); speakParts(parts,0.5,900,"w"); }
+function spk(){ return true?`<button type="button" class="spk" title="Hear it, phrase by phrase">🔊 Hear the Spanish</button><button type="button" class="spkw" title="Hear it one word at a time">🐢 One word at a time</button>`:""; }
+
+function topicStats(t){ const its=ITEMS.filter(i=>i.topic===t); return {n:its.length,k:its.filter(i=>store.known[i.id]).length}; }
+
+function renderHome(){
+  const d=$("decks"); d.innerHTML="";
+  const sec=(h,p)=>{ const e=document.createElement("div"); e.className="sec"; e.innerHTML=`<h2>${h}</h2>${p?`<p class="small">${p}</p>`:""}`; d.appendChild(e); };
+  const mk=(title,sub,fn,primary,pct)=>{ const b=document.createElement("button"); b.className="deck"+(primary?" primary":""); b.innerHTML=`<b>${title}</b>${sub?`<span>${sub}</span>`:""}${pct!==undefined?`<div class="mini"><div style="width:${pct}%"></div></div>`:""}`; b.onclick=fn; d.appendChild(b); };
+  const RI=ITEMS.filter(i=>i.topic===REAL), rs=topicStats(REAL);
+  sec("Start here: the real midterm","These are the <b>actual questions</b> from your teacher's study guide. On test day the order will be mixed up, so they come here in a mixed-up order too.");
+  mk("1. Learn the real midterm questions", `Groups of 5: see it, hear it, copy it, then from memory.<br><b>${rs.k} of ${rs.n}</b> learned`, ()=>learnTopic(REAL), true, Math.round(100*rs.k/rs.n));
+  mk("2. Take a practice midterm", "Every question, shuffled, no copying first. Do this once you have learned most of them. Then do it again tomorrow.", ()=>startQuiz(shuffle(RI),"Practice midterm"), false);
+  sec("Extra practice by topic","Each topic comes in small groups of 5. First you <b>see it, hear it, and copy it</b>. Then you try the same 5 from memory. Start at the top and go down.");
+  TOPICS.filter(t=>t!==REAL).forEach(t=>{ const s=topicStats(t); mk(t, `${DEFS[t]?DEFS[t]+"<br>":""}<b>${s.k} of ${s.n}</b> learned`, ()=>learnTopic(t), false, Math.round(100*s.k/s.n)); });
+  sec("Mix it up","Do this after you have learned a few topics. The test mixes topics, so this is the practice that matches it.");
+  mk("Mixed review: 20 questions from what you've learned","",()=>startQuiz(mixed(20)),true);
+  const missN=Object.keys(store.miss).filter(k=>store.miss[k]>0 && ITEMS.find(i=>i.id===k)).length;
+  mk(`My trouble spots (${missN})`, missN?"Only the ones you have missed before.":"Nothing yet. Questions you miss collect here.", ()=>{ if(missN) startQuiz(shuffle(ITEMS.filter(i=>store.miss[i.id]>0)),"Trouble spots"); });
+  const k=ITEMS.filter(i=>store.known[i.id]).length;
+  $("lvlTop").innerHTML=levelHTML();
+  $("stats").innerHTML=`<b>${k} of ${ITEMS.length}</b> learned so far. Progress is saved in this browser, so use the same computer each time.<br>
+   <button id="snd" style="margin-top:10px">${store.sound?"🔊 Sound is ON: the computer reads the Spanish out loud. Click to turn off.":"🔇 Sound is OFF. Click to turn on."}</button>
+   <button id="spd" style="margin-top:10px">🐢 Voice speed: ${SPEEDS[store.speed??1][0]}. Click to change.</button>
+   <p class="small" style="margin-top:10px">The Spanish voice is built in, so it sounds the same on every computer.</p>`;
+  $("snd").onclick=()=>{ store.sound=!store.sound; save(); renderHome(); };
+  const vs=$("vsel"); if(vs){ fillVoiceSel(vs); vs.onchange=()=>{ store.voice=vs.value; save(); ES=VOICES.find(x=>x.name===vs.value)||ES; say("Hola, me llamo María. ¿Cómo estás?"); }; }
+  const sb=$("spd"); if(sb) sb.onclick=()=>{ store.speed=((store.speed??1)+1)%SPEEDS.length; save(); renderHome(); say("Hola, me llamo María."); };
+}
+function mixed(n){
+  const known=ITEMS.filter(i=>store.known[i.id]);
+  const pool=known.length>=12?known:ITEMS;
+  const byT={}; shuffle(pool).forEach(i=>(byT[i.topic]=byT[i.topic]||[]).push(i));
+  const keys=shuffle(Object.keys(byT)); const out=[]; let k=0;
+  while(out.length<Math.min(n,pool.length)){ const arr=byT[keys[k%keys.length]]; if(arr.length) out.push(arr.pop()); k++; }
+  return shuffle(out);
+}
+
+/* --- sessions --- */
+let S=null, Q=[], cur=null, answered=false, right=0, first={}, tries={}, hintN=0, label="", doneSteps=0, lastInput=null;
+function learnTopic(t){
+  const its=ITEMS.filter(i=>i.topic===t);
+  const mix=t===REAL?shuffle:(x=>x);
+  const order=[...mix(its.filter(i=>!store.known[i.id])),...mix(its.filter(i=>store.known[i.id]))];
+  const chunks=[]; for(let i=0;i<order.length;i+=5) chunks.push(order.slice(i,i+5));
+  S={mode:"learn",topic:t,chunks,ci:0,seen:[]};
+  beginChunk();
+}
+function beginChunk(){
+  const ch=S.chunks[S.ci];
+  const review=shuffle(S.seen).slice(0,3);
+  const steps=[...ch.map(it=>({it,ph:"study"})), ...shuffle([...ch,...review]).map(it=>({it,ph:"quiz"}))];
+  run(steps, `${S.topic}: group ${S.ci+1} of ${S.chunks.length}`);
+}
+function startQuiz(list,lab){ if(!list.length) return; S={mode:"quiz"}; run(list.map(it=>({it,ph:"quiz"})), lab||"Mixed review"); }
+function run(steps,lab){ Q=steps; right=0; first={}; tries={}; doneSteps=0; label=lab; streak=0; runPts=0; show("quiz"); hud(); next(); }
+function next(){
+  answered=false; hintN=0;
+  if(!Q.length) return finishRun();
+  cur=Q.shift();
+  $("pos").textContent=label;
+  $("score").textContent=`Right from memory: ${right}`;
+  $("barfill").style.width=(100*doneSteps/(doneSteps+Q.length+1))+"%";
+  render(cur);
+}
+function keysHTML(){ return `<div class="keys">${["á","é","í","ó","ú","ñ","ü","¿","¡"].map(c=>`<button type="button" data-k="${c}">${c}</button>`).join("")}</div>`; }
+function wireKeys(card){
+  card.querySelectorAll("input[type=text]").forEach(inp=>inp.addEventListener("focus",()=>lastInput=inp));
+  card.querySelectorAll(".keys button").forEach(b=>b.onclick=()=>{ const inp=lastInput||card.querySelector("input[type=text]"); if(!inp) return; const s=inp.selectionStart??inp.value.length, e=inp.selectionEnd??s; inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(e); inp.focus(); inp.setSelectionRange(s+1,s+1); });
+}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function render(st){
+  const it=st.it, c=$("itemCard"), study=st.ph==="study"; lastInput=null;
+  if(!it.say && it.t==="chart") it.say=it.a.map((v,i)=>PR[i].split(" / ")[0]+" "+v).join(", ");
+  if(!it.say && it.t==="pronchart") it.say=it.a.map(x=>x.join(", ")).join(", ");
+  let h=`<div class="topic">${it.topic} ${study?'<span class="badge">NEW: see it, hear it, copy it</span>':'<span class="badge q">FROM MEMORY</span>'}</div>${study&&it.t!=="mc"?'<div class="qlbl">The question</div>':''}<div class="q">${it.q}</div>`;
+  if(DEFS[it.topic]) h+=`<div class="def">${DEFS[it.topic]}</div>`;
+  if(it.t==="type"){
+    if(study) h+=`<div class="copylbl">⬇ The answer. Copy THIS into the box</div><div class="copybox"><div class="ans">${it.a[0]}</div></div>${it.say?`<div class="sayrow">${spk()}</div>`:""}`;
+    h+=`<input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${study?"Type the green answer here":"Type your answer"}">`+keysHTML();
+    if(study) h+=`<div class="hint">Say it out loud while you type it.</div>`;
+    if(!study) h+=`<button type="button" class="hintbtn" id="hintb">Stuck? Show me the first letters</button>`;
+  } else if(it.t==="mc"){
+    if(study) h+=`<div class="copylbl">The answer</div><div class="copybox"><div class="ans">${it.a}</div></div>${it.say?`<div class="sayrow">${spk()}</div>`:""}${it.why?`<div class="why">${it.why}</div>`:""}<div class="hint">Read it out loud, then click Got it.</div>`;
+    else h+=`<div class="opts">${shuffle(it.opts).map((o,i)=>`<button type="button" class="opt" data-v="${esc(o)}"><span class="n">${i+1}</span> ${o}</button>`).join("")}</div>`;
+  } else {
+    h+=`${study?'<div class="copylbl">Copy each gray word into its own box</div>':''}<div class="hint">Left column = one person. Right column = more than one. The ORDER counts.</div>${study&&it.say?`<div class="sayrow">${spk()}</div>`:""}<table class="chart">`;
+    for(let r=0;r<3;r++){ h+=`<tr>`; [r,r+3].forEach(ix=>{ const ph=study?(it.t==="chart"?it.a[ix]:it.a[ix].join(" / ")):""; h+=`<td><span class="lbl">${it.t==="chart"?PR[ix]:"#"+(ix+1)}</span><input type="text" data-ix="${ix}" tabindex="${ix+1}" placeholder="${esc(ph)}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>`; }); h+=`</tr>`; }
+    h+=`</table>`+keysHTML();
+    if(study) h+=`<div class="hint">Type over the gray words. Say each one out loud as you type it.</div>`;
+    else h+=`<button type="button" class="hintbtn" id="hintb">Stuck? Show me the first letters</button>`;
+  }
+  if(study && it.tip) h+=`<div class="why">💡 ${it.tip}</div>`;
+  h+=`<div id="fb"></div><div class="row"><button class="primary" id="go">${study&&it.t==="mc"?"Got it":"Check"}</button></div>`;
+  c.innerHTML=h; wireKeys(c);
+  c.querySelectorAll(".spk").forEach(b=>b.onclick=()=>say(it.say));
+  c.querySelectorAll(".spkw").forEach(b=>b.onclick=()=>sayWords(it.say));
+  if(study && store.sound) say(it.say);
+  const hb=$("hintb"); if(hb) hb.onclick=()=>{ hintN++; st.hint=true;
+    if(it.t==="type"){ $("ans").placeholder=it.a[0].slice(0,hintN*2)+"..."; $("ans").focus(); }
+    else c.querySelectorAll("table input").forEach(inp=>{ const ix=+inp.dataset.ix; const w=it.t==="chart"?it.a[ix]:it.a[ix][0]; inp.placeholder=w.slice(0,hintN*2)+"..."; });
+  };
+  if(it.t==="mc" && !study) c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(answered) return; c.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); check(); });
+  $("go").onclick=()=> answered? next(): check();
+  const f=c.querySelector("input"); if(f) f.focus(); else $("go").focus();
+}
+function check(){
+  const st=cur, it=st.it, c=$("itemCard"), study=st.ph==="study"; let res="bad", shown="";
+  if(study && it.t==="mc"){ doneSteps++; next(); return; }
+  if(it.t==="type"){ res=(it.kw&&!study)?kwJudge($("ans").value,it):judge($("ans").value,it.a); shown=it.a[0]; }
+  else if(it.t==="mc"){
+    const sel=c.querySelector(".opt.sel"); if(!sel) return;
+    res=sel.dataset.v===esc(it.a)?"ok":"bad"; shown=it.a;
+    c.querySelectorAll(".opt").forEach(b=>{ if(b.dataset.v===esc(it.a)) b.classList.add("right"); });
+  } else {
+    const ins=[...c.querySelectorAll("table input")].sort((a,b)=>a.dataset.ix-b.dataset.ix);
+    let worst="ok";
+    ins.forEach((inp,ix)=>{
+      let r;
+      if(it.t==="chart") r=judge(inp.value,[it.a[ix]]);
+      else { const toks=strip(inp.value).split(/[\s\/,]+|\by\b/).filter(Boolean); const need=it.a[ix];
+        r=need.every(n=>toks.includes(n))?"ok":need.every(n=>toks.map(deacc).includes(deacc(n)))?"close":"bad"; }
+      inp.classList.remove("cellok","cellbad","cellclose");
+      inp.classList.add(r==="ok"?"cellok":r==="close"?"cellclose":"cellbad");
+      if(r==="bad") worst="bad"; else if(r==="close"&&worst==="ok") worst="close";
+    });
+    res=worst;
+    shown=it.t==="chart"?`${it.a[0]}, ${it.a[1]}, ${it.a[2]} | ${it.a[3]}, ${it.a[4]}, ${it.a[5]}`:"yo, tú, él/ella/usted | nosotros/as, vosotros/as, ellos/ellas/ustedes";
+  }
+  if(study){
+    if(res==="bad"){ $("fb").innerHTML=`<div class="fb bad">Almost. Copy it exactly as shown, then press Enter.</div>`; return; }
+    answered=true; doneSteps++; store.pts=(store.pts||0)+2; runPts+=2; save(); hud("pts");
+    $("fb").innerHTML=`<div class="fb ok">Good. <span class="gain">+2</span> ${res==="close"?`Don't forget the accent: <b>${shown}</b>`:"Say it out loud one more time."}</div>`;
+    $("go").textContent="Next"; $("go").focus(); return;
+  }
+  answered=true; doneSteps++;
+  const ok=res!=="bad", key=it.id;
+  if(!(key in first)){ first[key]=ok&&!st.hint; if(first[key]) right++; }
+  tries[key]=(tries[key]||0)+1;
+  if(ok && !st.hint){ store.known[key]=true; if(store.miss[key]>0) store.miss[key]--; }
+  if(ok && st.hint && tries[key]<3) Q.push({it,ph:"quiz"});
+  if(!ok){ store.miss[key]=Math.min((store.miss[key]||0)+2,4); store.known[key]=false;
+    if(tries[key]<3) Q.splice(Math.min(3,Q.length),0,{it,ph:"quiz"}); }
+  save();
+  const gain=award(ok,st.hint);
+  const msg= res==="ok"? (st.hint?`Correct! ${gain} It will come back once more so you can get it without the hint.`:`Correct! ${gain}`)
+    : res==="close"? `Correct! ${gain} Just add the accent: <b>${shown}</b>`
+    : `Not quite. The answer is: <b>${shown}</b><div class="why">Say it out loud. It will come back in a moment, so you get another try.</div>`;
+  $("fb").innerHTML=`<div class="fb ${res==="bad"?"bad":res==="close"?"close":"ok"}">${msg}${it.why?`<div class="why">${it.why}</div>`:""}${it.tip?`<div class="why">💡 ${it.tip}</div>`:""}${it.say?`<div style="margin-top:8px">${spk()}</div>`:""}</div>`;
+  $("fb").querySelectorAll(".spk").forEach(b=>b.onclick=()=>say(it.say));
+  if(store.sound && it.say) say(it.say);
+  $("go").textContent="Next"; $("score").textContent=`Right from memory: ${right}`; $("go").focus();
+}
+function finishRun(){
+  if(S.mode==="learn"){
+    S.seen.push(...S.chunks[S.ci]); S.ci++;
+    const more=S.ci<S.chunks.length, s=topicStats(S.topic);
+    confetti(16);
+    $("doneCard").innerHTML=`<h2 style="margin-top:0">Group done! 🎉</h2>
+      <p><b>+${runPts} points</b> this group.</p>${levelHTML()}
+      <p>${S.topic}: <b>${s.k} of ${s.n}</b> learned.</p>
+      ${more?`<p>Next: ${S.chunks[S.ci].length} more, plus a few from this group to keep them fresh.</p>`:`<p><b>Topic finished.</b> Take a short break, or pick the next topic from the menu.</p>`}
+      <div class="row">${more?'<button class="primary" id="cont">Next group</button>':''}<button id="again">Back to the menu</button></div>`;
+    if(more) $("cont").onclick=beginChunk;
+    $("again").onclick=home; show("done"); return;
+  }
+  store.rounds++; save();
+  const keys=Object.keys(first), missed=keys.filter(k=>!first[k]);
+  const items=missed.map(k=>ITEMS.find(i=>i.id===k));
+  const pc=keys.length?right/keys.length:0, stars=pc>=.9?3:pc>=.7?2:pc>=.4?1:0; if(stars>=2) confetti(stars===3?30:16);
+  $("doneCard").innerHTML=`<h2 style="margin-top:0">Round finished: ${right} of ${keys.length} right from memory</h2>
+   <div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><p><b>+${runPts} points</b> this round. ${stars===3?"Three stars. You are ready!":stars===2?"So close to three stars. One more round.":"Every round makes the next one easier."}</p>${levelHTML()}
+   ${missed.length?`<p>These need more practice. Find their flashcards and put them on top of the stack:</p><ul class="miss">${items.map(i=>`<li>${i.q} → <b>${i.t==="type"?i.a[0]:i.t==="mc"?i.a:"see chart"}</b></li>`).join("")}</ul>`:"<p>No misses. Nice work!</p>"}
+   <div class="row"><button class="primary" id="again">Back to the menu</button></div>`;
+  $("again").onclick=home; show("done");
+}
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden")) return;
+  if(e.key==="Enter"){ e.preventDefault(); answered? next(): check(); return; }
+  if(!answered && cur && cur.it.t==="mc" && cur.ph==="quiz" && /^[1-9]$/.test(e.key) && document.activeElement.tagName!=="INPUT"){
+    const b=[...$("itemCard").querySelectorAll(".opt")][+e.key-1]; if(b) b.click();
+  }
+});
+$("quit").onclick=home;
+$("showRef").onclick=()=>{ $("refCard").innerHTML=REF; show("refSec"); };
+$("closeRef").onclick=home;
+
+const REF = `
+<h2 style="margin-top:0">SER vs ESTAR (both mean "to be")</h2>
+<table><tr><th>SER: what you ARE</th><th>ESTAR: how or where you are</th></tr>
+<tr><td>personality, looks, where you're FROM, days and dates<br><i>Soy alta. Soy de México. Hoy es martes.</i></td><td>feelings and emotions, LOCATION<br><i>Estoy cansada. El libro está en la mesa.</i></td></tr></table>
+<h2>Charts (order counts!)</h2>
+<table><tr><th></th><th>SER</th><th>ESTAR</th><th>TENER</th></tr>
+<tr><td>yo</td><td>soy</td><td>estoy</td><td>tengo</td></tr>
+<tr><td>tú</td><td>eres</td><td>estás</td><td>tienes</td></tr>
+<tr><td>él / ella / usted</td><td>es</td><td>está</td><td>tiene</td></tr>
+<tr><td>nosotros / nosotras</td><td>somos</td><td>estamos</td><td>tenemos</td></tr>
+<tr><td>vosotros / vosotras</td><td>sois</td><td>estáis</td><td>tenéis</td></tr>
+<tr><td>ellos / ellas / ustedes</td><td>son</td><td>están</td><td>tienen</td></tr></table>
+<h2>Prepositions of location (use with ESTAR)</h2>
+<table><tr><td>en: in / on / at</td><td>entre: between</td></tr><tr><td>encima de: on top of</td><td>sobre: above / on</td></tr><tr><td>debajo de: underneath</td><td>dentro de: inside of</td></tr><tr><td>delante de: in front of</td><td>detrás de: behind</td></tr><tr><td>al lado de: next to</td><td>cerca de: close to</td></tr><tr><td>lejos de: far from</td><td>de: of / from</td></tr><tr><td>a la derecha de: to the right of</td><td>a la izquierda de: to the left of</td></tr></table>
+<h2>Adjectives match in gender and number</h2>
+<p>one boy -o (cansado) · one girl -a (cansada) · boys or mixed -os (cansados) · girls -as (cansadas)<br>Ends in -e: just add -s for plural (triste → tristes). Feliz → felices.</p>
+<h2>Articles and possessives</h2>
+<p>el, la, los, las = <b>the</b> · un, una = <b>a/an</b> · unos, unas = <b>some</b><br>
+mi/mis = my · tu/tus = your · su/sus = his/her/their/your (formal) · nuestro/a/os/as = our · vuestro/a/os/as = your (you all, Spain)</p>
+<h2>The date</h2>
+<p><b>Hoy es martes, el ocho de diciembre.</b> Days and months are lowercase.<br>
+lunes, martes, miércoles, jueves, viernes, sábado, domingo<br>
+enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre</p>
+<h2>Numbers</h2>
+<p>diez, once, doce, trece, catorce, quince, dieciséis, diecisiete, dieciocho, diecinueve, veinte<br>treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, cien</p>
+<h2>Weather: ¿Qué tiempo hace?</h2>
+<p>Hace calor (hot) · Hace frío (cold) · Hace sol (sunny) · Hace viento (windy) · Hace fresco (cool) · Hace buen/mal tiempo (nice/bad weather) · Hace lluvia / Llueve (rainy / raining) · Nieva (snowing) · Está nublado (cloudy)</p>`;
+
+renderHome();
+</script>
+</body>
+</html>
